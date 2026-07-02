@@ -336,3 +336,52 @@ The plotted pattern is the desired mechanism in visual form. As conformists
 become common, `S` becomes negative and the payoff-frequency signal collapses.
 The high-payoff slot share and mean repertoire payoff drop in parallel, showing
 that frequency copying is no longer preserving the payoff-filtered ecology.
+
+### Note on curve redundancy
+
+After looking at the four-panel plot, the four curves are visually very similar.
+I checked the correlations across the plotted conformist-frequency grid:
+
+- `S_mean` vs `payoff_freq_corr_mean`: `0.986`
+- `S_mean` vs `top_quartile_slot_share_mean`: `0.959`
+- `S_mean` vs `mean_payoff_in_repertoires_mean`: `0.978`
+- `payoff_freq_corr_mean` vs `mean_payoff_in_repertoires_mean`: `0.995`
+
+Interpretation: in this focal setting, the system is close to one-dimensional.
+As conformists become common, the ecology moves from payoff-aligned frequencies
+to non-payoff-aligned frequencies, and all four metrics are downstream of that
+same transition.
+
+For a cleaner figure, it may be better to show:
+
+- `S`, the selection outcome;
+- one direct payoff-frequency signal metric, probably `payoff_freq_corr` or
+  `top_quartile_slot_share`;
+- one distribution-shape metric, such as entropy or max frequency, to show that
+  concentration and payoff alignment are related but not identical.
+
+## 2026-07-03 compute planning
+
+### Moving to Snellius
+
+Project note from Nanda: the next computational phase is moving to the Snellius
+supercomputer, with approximately `160,000` CPU hours available if needed.
+
+This changes the practical exploration strategy. We do not need to be limited to
+small local diagnostics or sparse sweeps. A good Snellius-scale pass could:
+
+- run dense grids over `K`, integer repertoire size `L`, `alpha`, `beta`, `rho`,
+  `mu`, and `lambda`;
+- increase replicates enough to stabilize rare-conformist invasion estimates,
+  where `S` can be modest;
+- save replicate-level outputs for uncertainty checks, not only aggregated
+  means;
+- map the coexistence region in terms of integer `L` rather than only
+  `rep_size_prop`, since `floor(rep_size_prop * K)` creates discrete capacity
+  jumps;
+- include the new payoff-frequency ecology metrics in every run so the mechanism
+  can be diagnosed across the full parameter space.
+
+Important caution: more CPU is useful, but the first Snellius job should still be
+a modest pilot array to confirm paths, package versions, output names, and wall
+time estimates before spending the large allocation.
