@@ -290,6 +290,14 @@ std::string tag_double(double x) {
     return s;
 }
 
+std::vector<double> eta_P_values_for_kappa(double kappa, const Params& par) {
+    if (std::abs(kappa) <= par.tol) {
+        return {0.0};
+    }
+
+    return par.eta_P_values;
+}
+
 struct Counts {
     std::array<std::uint64_t, 6> endpoint{0, 0, 0, 0, 0, 0};
     std::array<std::uint64_t, 9> trajectory{0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -541,7 +549,7 @@ int main() {
     for (double beta_C : par.beta_C_values) {
         for (double beta_P : par.beta_P_values) {
             for (double kappa : par.kappa_values) {
-                for (double eta_P : par.eta_P_values) {
+                for (double eta_P : eta_P_values_for_kappa(kappa, par)) {
                     for (double chi_C : par.chi_C_values) {
                         write_panel(
                             par,

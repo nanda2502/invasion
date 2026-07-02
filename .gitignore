@@ -1,3 +1,6 @@
 *.docx
 build/
 .cache/
+.venv/
+__pycache__/
+*.pyc
